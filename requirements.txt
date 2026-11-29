@@ -1,0 +1,28 @@
+# --- Web backend ---
+fastapi==0.115.0
+uvicorn==0.30.6
+
+# --- Data & machine learning ---
+pandas==2.2.2
+scikit-learn==1.5.1
+joblib==1.4.2
+
+# --- Database ---
+sqlalchemy==2.0.34
+PyMySQL==1.1.1
+
+# --- Config & validation ---
+pydantic==2.9.0
+python-dotenv==1.0.1
+
+# --- Frontend ---
+streamlit==1.38.0
+
+# --- RAG (retrieval) ---
+sentence-transformers==3.0.1
+chromadb==0.5.5
+
+# --- LLM ---
+google-generativeai==0.8.3
+
+reportlab==4.2.2

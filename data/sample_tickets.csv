@@ -1,0 +1,61 @@
+id,subject,body,category
+1,Cannot connect to company VPN,"The VPN client keeps timing out when I try to connect from home. It says connection failed after 30 seconds.",network
+2,WiFi keeps dropping in the office,"My laptop loses the wireless connection every few minutes on the 5th floor. Other people nearby have the same issue.",network
+3,Slow internet on the whole floor,"Websites take forever to load since this morning. Download speed is under 1 Mbps across the department.",network
+4,DNS not resolving internal sites,"I cannot reach the internal portal by name but it works if I use the IP address directly.",network
+5,Firewall blocking my application,"The new tool cannot reach its server. I think the firewall is blocking the outbound port.",network
+6,No network after moving desks,"I relocated to a new desk and now the ethernet port gives no connection at all.",network
+7,VPN disconnects during meetings,"Every time a video call starts the VPN drops and I lose access to shared drives.",network
+8,Cannot access shared network drive,"The mapped drive shows as disconnected and reconnecting it fails with a network path error.",network
+9,Proxy error when browsing,"Browser returns a proxy authentication error on every external website since the update.",network
+10,Intermittent packet loss on calls,"Voice calls break up constantly. A ping test shows high packet loss to the gateway.",network
+11,Database connection refused,"The application cannot connect to the production database. It returns connection refused on port 5432.",database
+12,Slow SQL query on reports page,"The monthly report query takes over two minutes to run. It used to finish in seconds.",database
+13,Nightly database backup failed,"The scheduled backup job did not complete last night and no backup file was created.",database
+14,Deadlock errors in the app,"Users are getting deadlock detected errors when saving records at the same time.",database
+15,Database disk is almost full,"The database server disk is at 97 percent. Transactions are starting to fail on writes.",database
+16,Cannot run migration script,"The schema migration fails halfway with a duplicate column error and leaves the table locked.",database
+17,Replica is out of sync,"The read replica is hours behind the primary and reports are showing stale data.",database
+18,Timeout connecting to MySQL,"Queries time out intermittently and the connection pool seems to be exhausted.",database
+19,Corrupted index on orders table,"Searches on the orders table return errors and I suspect a corrupted index.",database
+20,Restore from backup not working,"I tried to restore last week's backup to staging but the restore aborts with a checksum error.",database
+21,Forgot my password,"I cannot log in and need my account password reset. The forgot password email never arrives.",access
+22,Account locked after failed logins,"My account is locked out after I mistyped the password a few times. Please unlock it.",access
+23,Permission denied on finance folder,"I need read access to the finance shared folder for my new role but I get access denied.",access
+24,MFA device not working,"My phone broke and I cannot receive the multi factor codes to sign in anymore.",access
+25,New employee needs system access,"A new team member started today and needs accounts set up for email and the CRM.",access
+26,Cannot access admin dashboard,"My role should allow the admin panel but it says I am not authorized to view it.",access
+27,Removed access after role change,"I moved teams and lost access to tools I still need. Please restore my permissions.",access
+28,Single sign on not working,"SSO redirects in a loop and never logs me into the HR application.",access
+29,Request elevated database rights,"I need temporary write access to the reporting database to load this quarter's data.",access
+30,Shared mailbox permission request,"Please grant me access to the support shared mailbox so I can respond to tickets.",access
+31,Laptop will not turn on,"My laptop is completely dead. No lights and no response when I press the power button.",hardware
+32,External monitor not detected,"The second monitor stays black. The laptop does not detect it over the HDMI cable.",hardware
+33,Printer on 3rd floor jammed,"The shared printer shows a paper jam error and will not print even after clearing it.",hardware
+34,Laptop battery drains fast,"The battery lasts barely 30 minutes now even when fully charged.",hardware
+35,Keyboard keys not responding,"Several keys on my laptop keyboard stopped working and I cannot type properly.",hardware
+36,Docking station not charging,"When I dock the laptop it no longer charges or connects to the peripherals.",hardware
+37,Loud fan and overheating,"The laptop fan runs loudly all the time and the device gets very hot and slow.",hardware
+38,Webcam not working for calls,"The built in camera is not detected in video calls and shows a black screen.",hardware
+39,Need a RAM upgrade,"My machine is very slow with large files. I would like to request more memory.",hardware
+40,Mouse pointer freezing,"The wireless mouse freezes and jumps around the screen even with a fresh battery.",hardware
+41,Application returns 500 error,"The web app crashes with an internal server error 500 when I open the dashboard.",app-bug
+42,Save button does nothing,"Clicking save on the form does not store the record and no error message appears.",app-bug
+43,App crashes on file upload,"The application closes immediately whenever I try to upload a PDF attachment.",app-bug
+44,Data not saving after submit,"I fill in the form and submit but the changes disappear when I reload the page.",app-bug
+45,Report export is broken,"Exporting a report to Excel produces an empty file or throws an error every time.",app-bug
+46,Login page shows blank screen,"After the latest release the login page loads completely white with no fields.",app-bug
+47,Wrong totals on invoice,"The invoice screen calculates the tax total incorrectly for multi item orders.",app-bug
+48,Dropdown menu not loading,"The category dropdown stays empty and spins forever on the create ticket form.",app-bug
+49,Notifications not being sent,"Email notifications for new assignments stopped being delivered after the update.",app-bug
+50,Search returns no results,"The search box returns nothing even for records I know exist in the system.",app-bug
+51,Page freezes on large dataset,"The dashboard becomes unresponsive when loading more than a few thousand rows.",app-bug
+52,Error when changing settings,"Saving profile settings throws a validation error even when all fields look correct.",app-bug
+53,Cannot connect to guest WiFi,"Visitors cannot join the guest wireless network. It asks for a password that does not work.",network
+54,Database CPU at 100 percent,"The database server CPU is maxed out and every query is extremely slow right now.",database
+55,Password expired cannot reset,"My password expired and the reset page keeps saying my new password does not meet policy.",access
+56,Screen flickering on laptop,"The laptop display flickers and shows horizontal lines, especially when moving the lid.",hardware
+57,App shows old data after update,"The application keeps showing cached old values even after I refresh and log back in.",app-bug
+58,Static IP conflict on network,"Two machines seem to have the same IP and both keep losing network connectivity.",network
+59,Query returns duplicate rows,"A report query started returning duplicate records after the last database change.",database
+60,Cannot install required software,"I do not have permission to install the tool my project needs and the request was denied.",access
