@@ -13,30 +13,23 @@ from sqlalchemy.orm import Session
 from app import models
 
 
-def save_ticket(db: Session, subject: str, body: str, result: dict) -> models.Ticket:
-    """
-    Save a ticket and its prediction as two linked rows.
-
-    'result' is the dict from the API: category, confidence, priority,
-    sla_due_at (an ISO string), sla_hours_allowed.
-    """
-    # 1. Create the ticket row.
-    ticket = models.Ticket(subject=subject, body=body, status="To Do")
+def save_ticket(db: Session, subject: str, body: str, result: dict, user_id: int = None):
+    # 1. Create the ticket row — WITH user_id
+    ticket = models.Ticket(subject=subject, body=body, status="To Do", user_id=user_id)
     db.add(ticket)
-    db.flush()   # flush assigns ticket.id without fully committing yet
+    db.flush()   # get ticket.id
 
-    # 2. Create the linked prediction row.
+    # 2. Create the linked prediction row
     prediction = models.Prediction(
         ticket_id=ticket.id,
         category=result["category"],
         confidence=result["confidence"],
         priority=result["priority"],
-        # Convert the ISO string back into a real datetime for the DB column.
         sla_due_at=datetime.fromisoformat(result["sla_due_at"]),
     )
     db.add(prediction)
 
-    # 3. Commit both rows together, then refresh to get the final state.
+    # 3. Commit both together
     db.commit()
     db.refresh(ticket)
     return ticket
@@ -123,3 +116,39 @@ def resolve_ticket(db: Session, ticket_id: int, resolution_text: str):
 def get_ticket(db: Session, ticket_id: int):
     """Fetch a single ticket by id (with its prediction)."""
     return db.query(models.Ticket).filter(models.Ticket.id == ticket_id).first()
+
+# ---------- User functions ----------
+
+def create_user(db: Session, username: str, password: str):
+    """Register a new user. Returns None if the username is already taken."""
+    existing = db.query(models.User).filter(models.User.username == username).first()
+    if existing:
+        return None   # username taken
+    user = models.User(username=username, password=password)
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    return user
+
+
+def check_login(db: Session, username: str, password: str):
+    """Return the user if username + password match, else None."""
+    user = db.query(models.User).filter(models.User.username == username).first()
+    if user and user.password == password:
+        return user
+    return None
+
+
+def get_user_tickets(db: Session, user_id: int):
+    """Return all tickets raised by one user, newest first."""
+    return (
+        db.query(models.Ticket)
+        .filter(models.Ticket.user_id == user_id)
+        .order_by(models.Ticket.created_at.desc())
+        .all()
+    )
+
+
+def list_users(db: Session):
+    """Return all registered users (for the admin view)."""
+    return db.query(models.User).order_by(models.User.created_at.desc()).all()

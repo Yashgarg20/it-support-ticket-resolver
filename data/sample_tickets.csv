@@ -1,7 +1,7 @@
 id,subject,body,category
 1,Cannot connect to company VPN,"The VPN client keeps timing out when I try to connect from home. It says connection failed after 30 seconds.",network
 2,WiFi keeps dropping in the office,"My laptop loses the wireless connection every few minutes on the 5th floor. Other people nearby have the same issue.",network
-3,Slow internet on the whole floor,"Websites take forever to load since this morning. Download speed is under 1 Mbps across the department.",network
+3,Slow internet on the whole floor,"Websites take forever to load since this streamlit run frontend/streamlit_app.py. Download speed is under 1 Mbps across the department.",network
 4,DNS not resolving internal sites,"I cannot reach the internal portal by name but it works if I use the IP address directly.",network
 5,Firewall blocking my application,"The new tool cannot reach its server. I think the firewall is blocking the outbound port.",network
 6,No network after moving desks,"I relocated to a new desk and now the ethernet port gives no connection at all.",network
