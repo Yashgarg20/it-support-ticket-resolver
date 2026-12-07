@@ -12,6 +12,9 @@ from datetime import datetime, timedelta
 URGENT_KEYWORDS = [
     "down", "outage", "cannot access", "production", "urgent",
     "critical", "payment failing", "data loss", "breach", "locked out",
+    # hardware failures that stop work entirely
+    "won't turn on", "wont turn on", "will not turn on", "won't start",
+    "dead", "no power", "not working", "completely dead",
 ]
 
 # How many HOURS each category is allowed before it breaches its SLA.
@@ -39,16 +42,17 @@ def decide_priority(subject: str, body: str, category: str) -> str:
     text = f"{subject} {body}".lower()
 
     # 1. Any urgent keyword -> High, no matter the category.
+    #    (A dead or non-booting device stops the user working, so it's High.)
     if any(keyword in text for keyword in URGENT_KEYWORDS):
         return "High"
 
     # 2. Some categories are inherently more time-sensitive.
     if category in ("network", "database"):
         return "High"
-    if category in ("access", "app-bug"):
+    if category in ("access", "app-bug", "hardware"):
         return "Medium"
 
-    # 3. Everything else (e.g. hardware) defaults to Low.
+    # 3. Anything else defaults to Low.
     return "Low"
 
 
@@ -88,6 +92,7 @@ def enrich_ticket(subject: str, body: str, category: str) -> dict:
 if __name__ == "__main__":
     tests = [
         ("Production database is down", "All queries failing", "database"),
+        ("Laptop won't turn on", "Completely dead, no lights", "hardware"),
         ("Need a RAM upgrade", "Machine is slow with big files", "hardware"),
         ("Forgot my password", "Reset email never arrives", "access"),
     ]

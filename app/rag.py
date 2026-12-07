@@ -10,6 +10,7 @@ Ollama), which drafts a grounded, cited resolution. Runs fully offline.
 """
 
 import os
+os.environ["KMP_DUPLICATE_LIB_OK"] = "True"
 import sys
 
 import pandas as pd
